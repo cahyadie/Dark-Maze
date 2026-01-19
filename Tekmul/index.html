@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dark Maze</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.17.1/matter.min.js"></script>
+</head>
+<body>
+
+    <div id="ui-layer">
+        
+        <div id="main-menu" class="screen active">
+            <h1 class="title">DARK MAZE</h1>
+            <p class="subtitle">Escape the Darkness</p>
+            
+            <div class="level-grid" id="level-grid">
+                </div>
+        </div>
+
+        <div id="pause-screen" class="screen hidden">
+            <h2>PAUSED</h2>
+            <button class="btn" onclick="togglePause()">RESUME</button>
+            <button class="btn btn-outline" onclick="backToMenu()">MAIN MENU</button>
+        </div>
+
+        <div id="end-screen" class="screen hidden">
+            <h2 id="end-title">GAME OVER</h2>
+            <p id="end-message">Try Again?</p>
+            <div class="btn-group">
+                <button class="btn" id="btn-restart" onclick="restartCurrentLevel()">RETRY</button>
+                <button class="btn btn-outline" onclick="backToMenu()">MENU</button>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="hud-item">LVL <span id="hud-level">1</span></div>
+            <div class="hud-item timer-box">TIME: <span id="hud-time">20</span>s</div>
+            <div class="hud-hint hidden" id="hud-hint">PATH REVEALED!</div>
+            <button class="btn-pause-icon" onclick="togglePause()">⏸</button>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
